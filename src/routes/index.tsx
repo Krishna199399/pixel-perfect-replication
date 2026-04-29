@@ -8,7 +8,8 @@ export const Route = createFileRoute("/")({
       { title: "Dimensions — Spatial Re-Engineering" },
       {
         name: "description",
-        content: "A spatial, animated landing page with parallax masonry, horizontal scroll, modular bento geometry, and archive cards.",
+        content:
+          "A spatial, animated landing page with parallax masonry, horizontal scroll, modular bento geometry, and archive cards.",
       },
     ],
   }),

@@ -59,6 +59,22 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-dim-canvas: var(--dim-canvas);
+  --color-dim-ink: var(--dim-ink);
+  --color-dim-muted: var(--dim-muted);
+  --color-dim-haze: var(--dim-haze);
+  --color-dim-line: var(--dim-line);
+  --color-dim-grid: var(--dim-grid);
+  --color-dim-paper: var(--dim-paper);
+  --color-dim-paper-ink: var(--dim-paper-ink);
+  --color-dim-paper-muted: var(--dim-paper-muted);
+  --color-dim-paper-line: var(--dim-paper-line);
+  --color-dim-accent: var(--dim-accent);
+  --color-dim-accent-ink: var(--dim-accent-ink);
+  --color-dim-neutral: var(--dim-neutral);
+  --color-dim-scrim: var(--dim-scrim);
+  --color-dim-card-overlay: var(--dim-card-overlay);
+  --color-dim-modal: var(--dim-modal);
 }
 
 :root {
@@ -95,6 +111,22 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --dim-canvas: oklch(0.043 0 0);
+  --dim-ink: oklch(0.985 0 0);
+  --dim-muted: oklch(0.72 0 0 / 68%);
+  --dim-haze: oklch(0.985 0 0 / 22%);
+  --dim-line: oklch(0.985 0 0 / 12%);
+  --dim-grid: oklch(0.985 0 0 / 7%);
+  --dim-paper: oklch(0.912 0.018 96.62);
+  --dim-paper-ink: oklch(0.091 0.006 75.6);
+  --dim-paper-muted: oklch(0.363 0.008 75.6 / 70%);
+  --dim-paper-line: oklch(0.091 0.006 75.6 / 13%);
+  --dim-accent: oklch(0.78 0.176 84.8);
+  --dim-accent-ink: oklch(0.091 0.006 75.6);
+  --dim-neutral: oklch(0.835 0.01 90);
+  --dim-scrim: oklch(0.043 0 0 / 35%);
+  --dim-card-overlay: oklch(0.043 0 0 / 28%);
+  --dim-modal: oklch(0.043 0 0 / 82%);
 }
 
 .dark {
@@ -140,5 +172,31 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(calc(-50% - 1rem));
+  }
+}
+
+@layer utilities {
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  .transform-origin-bottom {
+    transform-origin: bottom center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
   }
 }
